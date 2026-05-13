@@ -1,0 +1,110 @@
+version: 2
+
+models:
+  - name: stg_icg_escolas
+    description: >
+      Staging da base ICG_ESCOLAS_2025. Padroniza identificadores,
+      tipagem e nomenclatura da base de complexidade de gestão escolar.
+      Sem filtro de UF — abrangência nacional para reuso em outros projetos.
+    columns:
+      - name: ano_censo
+        description: Ano de referência do Censo Escolar.
+        tests: [not_null]
+      - name: id_escola
+        description: Código identificador único da escola (CO_ENTIDADE).
+        tests: [not_null]
+      - name: id_municipio
+        description: Código IBGE do município.
+        tests: [not_null]
+      - name: sg_uf
+        description: Sigla da Unidade Federativa.
+        tests: [not_null]
+      - name: no_regiao
+        description: Nome da região geográfica.
+      - name: no_municipio
+        description: Nome do município.
+      - name: no_escola
+        description: Nome oficial da escola.
+      - name: tp_localizacao
+        description: Localização da escola — Urbana ou Rural.
+      - name: tp_dependencia
+        description: Dependência administrativa — Municipal, Estadual, Federal ou Privada.
+      - name: vl_complexidade
+        description: >
+          Nível do Indicador de Complexidade de Gestão (ICG) do INEP.
+          Escala de 1 (mais simples) a 6 (mais complexa).
+
+  - name: stg_ied_escolas
+    description: >
+      Staging da base IED_ESCOLAS_2025. Padroniza os percentuais de docentes
+      por nível de esforço (1 a 6). Inclui coluna de auditoria da soma dos percentuais.
+    columns:
+      - name: ano_censo
+        description: Ano de referência do Censo Escolar.
+        tests: [not_null]
+      - name: id_escola
+        description: Código identificador único da escola (CO_ENTIDADE).
+        tests: [not_null]
+      - name: id_municipio
+        description: Código IBGE do município.
+        tests: [not_null]
+      - name: sg_uf
+        description: Sigla da Unidade Federativa.
+        tests: [not_null]
+      - name: pct_nivel_1
+        description: Percentual de docentes no nível 1 de esforço (menor esforço).
+      - name: pct_nivel_2
+        description: Percentual de docentes no nível 2 de esforço.
+      - name: pct_nivel_3
+        description: Percentual de docentes no nível 3 de esforço.
+      - name: pct_nivel_4
+        description: Percentual de docentes no nível 4 de esforço.
+      - name: pct_nivel_5
+        description: Percentual de docentes no nível 5 de esforço.
+      - name: pct_nivel_6
+        description: Percentual de docentes no nível 6 de esforço (maior esforço).
+      - name: vl_soma_auditoria
+        description: >
+          Soma dos seis percentuais. Valor esperado entre 95 e 105.
+          Usado para filtrar registros inconsistentes na intermediate.
+
+  - name: stg_gestor_escolar
+    description: >
+      Staging da base Tabela_Gestor_Escolar_2025. Seleciona colunas de
+      escolaridade e mecanismo de acesso ao cargo, insumos para o
+      Índice de Maturidade Formativa do Gestor (IMFG).
+      Filtra escolas sem gestor registrado (QT_GEST_BAS = 0).
+    columns:
+      - name: ano_censo
+        description: Ano de referência do Censo Escolar.
+        tests: [not_null]
+      - name: id_escola
+        description: Código identificador único da escola (CO_ENTIDADE).
+        tests: [not_null]
+      - name: qt_gestores
+        description: Total de gestores da educação básica vinculados à escola.
+        tests: [not_null]
+      - name: qt_esc_fundamental
+        description: Gestores com escolaridade máxima de Ensino Fundamental.
+      - name: qt_esc_medio
+        description: Gestores com escolaridade máxima de Ensino Médio.
+      - name: qt_graduacao
+        description: Gestores com graduação superior.
+      - name: qt_especializacao
+        description: Gestores com pós-graduação lato sensu (especialização).
+      - name: qt_mestrado
+        description: Gestores com mestrado.
+      - name: qt_doutorado
+        description: Gestores com doutorado.
+      - name: qt_sem_pos
+        description: Gestores com graduação mas sem pós-graduação.
+      - name: qt_acesso_indicacao
+        description: Gestores que acessaram o cargo por indicação.
+      - name: qt_acesso_eleicao
+        description: Gestores que acessaram o cargo por eleição da comunidade.
+      - name: qt_acesso_concurso
+        description: Gestores que acessaram o cargo por concurso público.
+      - name: qt_acesso_selecao
+        description: Gestores que acessaram o cargo por seleção interna.
+      - name: qt_acesso_outro
+        description: Gestores que acessaram o cargo por outro mecanismo.

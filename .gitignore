@@ -1,4 +1,16 @@
-*.xlsx
-data/prep.ipynb
-logs/*
+# Ambiente Virtual
+venv/
+.env
+
+# Banco de Dados e Logs
 *.duckdb
+*.log
+
+# Pastas de compilação do dbt
+target/
+dbt_packages/
+dbt_modules/
+
+# Sistema
+.DS_Store
+Thumbs.db

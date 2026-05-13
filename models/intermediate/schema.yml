@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: int_indicadores_mg
+    description: >
+      Intermediate que combina ICG e IED filtrados para MG.
+      Calcula o percentual de esforço crítico docente (níveis 5+6)
+      e uma flag de presença no IED para controle de qualidade.
+      Âncora geográfica: todas as escolas do ICG em MG, com IED via LEFT JOIN.
+    columns:
+      - name: ano_censo
+        description: Ano de referência do Censo Escolar.
+        tests: [not_null]
+      - name: id_escola
+        description: Código identificador único da escola.
+        tests: [not_null, unique]
+      - name: sg_uf
+        description: Sigla da UF — sempre MG neste modelo.
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['MG']
+      - name: vl_complexidade
+        description: Nível ICG de 1 a 6.
+        tests: [not_null]
+      - name: pct_esforco_critico
+        description: >
+          Soma dos percentuais de docentes nos níveis 5 e 6 do IED.
+          Representa a fração do corpo docente em condição crítica de esforço.
+          Vale 0.0 quando a escola não tem registro no IED (ver fl_tem_ied).
+      - name: fl_tem_ied
+        description: >
+          Flag binária. 1 = escola presente no IED com dados válidos.
+          0 = escola ausente no IED — pct_esforco_critico deve ser
+          tratado como ausente nas análises, não como zero real.
+
+  - name: int_formacao_gestor_mg
+    description: >
+      Intermediate que calcula o IMFG (Índice de Maturidade Formativa do Gestor)
+      por escola em MG. O IMFG é uma média ponderada do nível de escolaridade
+      dos gestores (pesos de 1 a 6). Também classifica o mecanismo de acesso
+      ao cargo dominante na escola.
+    columns:
+      - name: ano_censo
+        description: Ano de referência do Censo Escolar.
+        tests: [not_null]
+      - name: id_escola
+        description: Código identificador único da escola.
+        tests: [not_null, unique]
+      - name: qt_gestores
+        description: Total de gestores registrados na escola.
+        tests: [not_null]
+      - name: vl_imfg
+        description: >
+          Índice de Maturidade Formativa do Gestor. Média ponderada
+          da escolaridade dos gestores (1=Fund., 2=Médio, 3=Grad.,
+          4=Espec., 5=Mestrado, 6=Doutorado). Escala de 1.0 a 6.0.
+          NULL quando qt_gestores = 0.
+      - name: pct_com_pos_graduacao
+        description: >
+          Proporção de gestores com especialização, mestrado ou doutorado
+          em relação ao total de gestores da escola. Escala de 0.0 a 1.0.
+      - name: tp_acesso_dominante
+        description: >
+          Mecanismo de acesso ao cargo mais frequente entre os gestores
+          da escola. Valores: Indicação, Eleição, Concurso, Seleção/Outro,
+          Não Informado.

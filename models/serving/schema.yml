@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: fct_formacao_gestao_mg
+    description: >
+      Tabela fato da camada Serving — Censo Escolar 2025, MG.
+      Responde à pergunta: "Escolas de alta complexidade em MG têm
+      gestores menos qualificados e docentes em maior esforço crítico?"
+      Consolida por escola as três dimensões: complexidade de gestão (ICG),
+      esforço docente crítico (IED) e formação do gestor (IMFG).
+      Consumida diretamente pelo notebook de visualização Python.
+    config:
+      materialized: table
+    columns:
+      - name: ano_censo
+        description: Ano de referência do Censo Escolar (2025).
+        tests: [not_null]
+      - name: id_escola
+        description: Código identificador único da escola (CO_ENTIDADE INEP).
+        tests: [not_null, unique]
+      - name: sg_uf
+        description: Sigla da UF — sempre MG neste modelo.
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['MG']
+      - name: tp_localizacao
+        description: Localização da escola — Urbana ou Rural.
+      - name: tp_dependencia
+        description: Dependência administrativa — Municipal, Estadual, Federal ou Privada.
+      - name: vl_complexidade
+        description: Nível ICG de 1 a 6 (1 = mais simples, 6 = mais complexa).
+        tests: [not_null]
+      - name: fx_complexidade
+        description: >
+          Faixas agrupadas de complexidade para visualização.
+          Valores: Baixa (1-2), Média (3-4), Alta (5-6).
+      - name: pct_esforco_critico
+        description: >
+          Percentual de docentes nos níveis 5 e 6 do IED.
+          NULL quando a escola não possui registro válido no IED (fl_tem_ied = 0).
+      - name: fl_tem_ied
+        description: >
+          Flag de presença no IED. 1 = dados válidos disponíveis.
+          0 = escola ausente no IED.
+      - name: vl_imfg
+        description: >
+          Índice de Maturidade Formativa do Gestor. Média ponderada
+          da escolaridade (escala 1.0 a 6.0). 0.0 quando sem dados de gestor.
+      - name: pct_com_pos_graduacao
+        description: >
+          Proporção de gestores com pós-graduação (especialização, mestrado
+          ou doutorado). Escala de 0.0 a 1.0.
+      - name: tp_acesso_dominante
+        description: >
+          Mecanismo de acesso ao cargo predominante na escola.
+          Valores: Indicação, Eleição, Concurso, Seleção/Outro, Não Informado.
+      - name: qt_gestores
+        description: Total de gestores registrados. 0 quando sem dados.
+      - name: fl_registro_completo
+        description: >
+          Flag de completude. 1 = escola presente nas 3 bases (ICG + IED + Gestor).
+          Usar este filtro para análises que exigem os três indicadores.

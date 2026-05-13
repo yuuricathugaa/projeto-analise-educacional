@@ -1,0 +1,6 @@
+pratica_dbt_duckdb:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: banco_escolas.duckdb

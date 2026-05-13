@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: raw_data
+    description: "Tabelas de dados brutos carregadas no DuckDB"
+    tables:
+      - name: ICG_ESCOLAS_2025
+      - name: IED_ESCOLAS_2025
+      - name: Tabela_Gestor_Escolar_2025

@@ -1,0 +1,29 @@
+name: 'pratica_dbt_duckdb'
+version: '1.0.0'
+config-version: 2
+
+# Aqui dizemos qual profile (conexão com o banco) ele deve usar
+profile: 'pratica_dbt_duckdb'
+
+# Onde estão as nossas pastas
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Configuração de como as tabelas serão criadas no banco
+models:
+  pratica_dbt_duckdb:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    serving:
+      +materialized: table
